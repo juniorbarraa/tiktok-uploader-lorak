@@ -1,0 +1,8 @@
+# Segredos e arquivos locais — NUNCA commitar.
+token.json
+.tiktok_auth_state
+new_refresh_token.txt
+client_secrets.json
+downloads/
+__pycache__/
+*.pyc

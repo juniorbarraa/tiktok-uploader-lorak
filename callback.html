@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorização TikTok — Lorak Uploader</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #f6f6f6; color: #111; }
+  .card { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { font-size: 15px; line-height: 1.5; }
+  code { display: block; background: #f0f0f0; border: 1px solid #ddd; border-radius: 8px; padding: 12px; font-size: 15px; word-break: break-all; margin: 8px 0; }
+  button { background: #111; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; }
+  .ok { color: #0a7d2c; font-weight: bold; }
+  .err { color: #b00020; font-weight: bold; }
+  .muted { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Autorização TikTok — Lorak Uploader</h1>
+  <div id="content"><p>Carregando…</p></div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var code = q.get("code");
+  var state = q.get("state");
+  var err = q.get("error");
+  var el = document.getElementById("content");
+  function copyText(text, btn) {
+    function done() { btn.textContent = "Copiado!"; setTimeout(function(){ btn.textContent = "Copiar"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* sem clipboard */ }
+      document.body.removeChild(ta);
+    }
+  }
+  if (err) {
+    el.innerHTML = '<p class="err">Autorização negada ou erro: ' + err + '</p>' +
+      '<p>' + (q.get("error_description") || "Tente de novo pelo mint_token.py.") + '</p>';
+    return;
+  }
+  if (!code) {
+    el.innerHTML = '<p class="err">Nenhum código na URL.</p>' +
+      '<p>Esta página só funciona como retorno da autorização do TikTok. Rode <code>mint_token.py --step auth</code> e abra o link gerado.</p>';
+    return;
+  }
+  el.innerHTML =
+    '<p class="ok">Autorizado! Copie o código abaixo e cole no terminal:</p>' +
+    '<code id="code">' + code.replace(/</g, "&lt;") + '</code>' +
+    '<p><button id="copy">Copiar código</button></p>' +
+    '<p>Depois rode no terminal:</p>' +
+    '<code>python3 mint_token.py --client-key SUA_CLIENT_KEY --client-secret SUA_CLIENT_SECRET --step exchange --code ' + code.replace(/</g, "&lt;") + '</code>' +
+    (state ? '<p class="muted">state: ' + state.replace(/</g, "&lt;") + ' (conferido pelo mint_token.py)</p>' : '') +
+    '<p class="muted">O código expira em poucos minutos e só pode ser usado uma vez. Não compartilhe este código com ninguém.</p>';
+  document.getElementById("copy").addEventListener("click", function () {
+    copyText(code, this);
+  });
+})();
+</script>
+</body>
+</html>

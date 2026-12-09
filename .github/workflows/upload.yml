@@ -1,0 +1,75 @@
+name: Upload to TikTok (inbox)
+
+on:
+  schedule:
+    # Todo dia 07:00 em Fortaleza (10:00 UTC) — sobe o próximo rascunho.
+    # O Junior publica no app do TikTok quando quiser (a API não publica
+    # sozinha neste modo).
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 1 vídeo de teste (rascunho) | next = próximo da fila | all = todos os pendentes (máx. 5)"
+        required: true
+        default: "next"
+        type: choice
+        options:
+          - test
+          - next
+          - all
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Upload (mode ${{ inputs.mode || 'next' }})
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          EXPECTED_OPEN_ID: ${{ secrets.EXPECTED_OPEN_ID }}
+        run: python3 upload_next.py --mode "${{ inputs.mode || 'next' }}"
+
+      - name: Atualizar secret do refresh token (gira a cada execução)
+        if: always()
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f new_refresh_token.txt ]; then
+            if [ -n "$GH_PAT" ]; then
+              echo "Refresh token girou — atualizando o secret TIKTOK_REFRESH_TOKEN..."
+              GH_TOKEN="$GH_PAT" gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body-file new_refresh_token.txt
+              rm -f new_refresh_token.txt
+              echo "Secret atualizado."
+            else
+              echo "::warning::Refresh token girou e GH_PAT não está configurado. Baixe o artefato 'tiktok-refresh-token' desta execução e atualize o secret TIKTOK_REFRESH_TOKEN à mão antes da próxima execução — senão o próximo run falha com invalid_grant."
+            fi
+          else
+            echo "Refresh token não girou (ou o refresh falhou antes de gerar um novo)."
+          fi
+
+      - name: Artefato com o novo refresh token (só sem GH_PAT)
+        if: always() && hashFiles('new_refresh_token.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-refresh-token
+          path: new_refresh_token.txt
+          retention-days: 1
+
+      - name: Commit queue.json back
+        if: always()
+        run: |
+          git config user.name "tiktok-uploader-bot"
+          git config user.email "tiktok-uploader-bot@users.noreply.github.com"
+          git add queue.json
+          git diff --cached --quiet || git commit -m "queue: mark uploaded drafts [skip ci]"
+          git push
