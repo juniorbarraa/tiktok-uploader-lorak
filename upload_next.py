@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 
 API_BASE = "https://open.tiktokapis.com"
 TOKEN_URL = API_BASE + "/v2/oauth/token/"
-USER_INFO_URL = API_BASE + "/v2/user/me/?fields=open_id,display_name"
+USER_INFO_URL = API_BASE + "/v2/user/info/?fields=open_id,display_name"
 INBOX_INIT_URL = API_BASE + "/v2/post/publish/inbox/video/init/"
 STATUS_URL = API_BASE + "/v2/post/publish/status/fetch/"
 
