@@ -6,7 +6,7 @@
   },
   "defaults": {
     "mode": "inbox",
-    "note": "O upload pela API NÃO define legenda — o Junior cola a suggested_caption no app do TikTok ao publicar o rascunho. O *negrito* e o ~riscado~ do formato Lorak não funcionam no TikTok: a legenda sugerida já vem sem eles."
+    "note": "O upload pela API NÃO define legenda — o Junior cola a suggested_caption no app do TikTok ao publicar o rascunho. O *negrito* e o ~riscado~ do formato Lorak não funcionam no TikTok: a legenda sugerida já vem sem eles. Regra do vídeo do Alvaric: SEM hashtags; legenda com palavras de busca (SEO); falar para uma pessoa só (você)."
   },
   "items": [
     {
@@ -24,7 +24,7 @@
       "publish_id": null,
       "size_bytes": 3807641,
       "status": "pending",
-      "suggested_caption": "✅ Creatina Soldiers Nutrition 1kg\n🔥 De R$ 99,90 por R$ 68,90\n💳 em até 3x de R$ 22,97 sem juros\n🔗 Link na bio 👆\n#creatina #academia #achadinhos #oferta",
+      "suggested_caption": "✅ Creatina Soldiers Nutrition 1kg — creatina 1kg barata pra você treinar todo dia\n🔥 De R$ 99,90 por R$ 68,90\n💳 em até 3x de R$ 22,97 sem juros\n🔗 Link na bio 👆",
       "uploaded_at": null
     },
     {
@@ -42,7 +42,7 @@
       "publish_id": null,
       "size_bytes": 3323720,
       "status": "pending",
-      "suggested_caption": "✅ Fone Anker Soundcore P30i\n🔥 De R$ 389 por R$ 189\n💳 em até 6x de R$ 31,50 sem juros\n🔗 Link na bio 👆\n#fone #anker #achadinhos #oferta",
+      "suggested_caption": "✅ Fone Anker Soundcore P30i — fone bluetooth com cancelamento de ruído e 45 horas de bateria\n🔥 De R$ 389 por R$ 189\n💳 em até 6x de R$ 31,50 sem juros\n🔗 Link na bio 👆",
       "uploaded_at": null
     },
     {
@@ -60,7 +60,7 @@
       "publish_id": null,
       "size_bytes": 3749908,
       "status": "pending",
-      "suggested_caption": "✅ Liquidificador Mondial Turbo Power 550W\n🔥 De R$ 172,90 por R$ 90,69\n🔗 Link na bio 👆\n#liquidificador #cozinha #achadinhos #oferta",
+      "suggested_caption": "✅ Liquidificador Mondial Turbo Power 550W — liquidificador 550w com jarra de 2,2 litros\n🔥 De R$ 172,90 por R$ 90,69\n🔗 Link na bio 👆",
       "uploaded_at": null
     },
     {
@@ -78,7 +78,7 @@
       "publish_id": null,
       "size_bytes": 3918477,
       "status": "pending",
-      "suggested_caption": "✅ Tênis Kappa Pulse\n🔥 De R$ 229,99 por R$ 139,99\n💳 em até 4x de R$ 35 sem juros\n🔗 Link na bio 👆\n#tenis #kappa #achadinhos #oferta",
+      "suggested_caption": "✅ Tênis Kappa Pulse — tênis leve pra treino e caminhada\n🔥 De R$ 229,99 por R$ 139,99\n💳 em até 4x de R$ 35 sem juros\n🔗 Link na bio 👆",
       "uploaded_at": null
     },
     {
@@ -96,7 +96,7 @@
       "publish_id": null,
       "size_bytes": 4797397,
       "status": "pending",
-      "suggested_caption": "✅ Escova Britânia BEC07R\n🔥 De R$ 139 por R$ 91,76\n🔗 Link na bio 👆\n#escova #cabelo #achadinhos #oferta",
+      "suggested_caption": "✅ Escova Britânia BEC07R — escova secadora que seca e modela, secador chapinha e modelador num só\n🔥 De R$ 139 por R$ 91,76\n🔗 Link na bio 👆",
       "uploaded_at": null
     }
   ]
