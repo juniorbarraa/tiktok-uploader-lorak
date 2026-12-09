@@ -1,0 +1,50 @@
+name: Trocar código OAuth por tokens (TikTok)
+
+# Troca o código de autorização (authorization_code) pelos tokens do TikTok
+# usando os secrets do repositório, e salva TIKTOK_REFRESH_TOKEN e
+# EXPECTED_OPEN_ID como secrets — sem imprimir nenhum valor no log.
+#
+# Pré-requisitos (Settings → Secrets and variables → Actions):
+#   TIKTOK_CLIENT_KEY     — Client Key do SANDBOX
+#   TIKTOK_CLIENT_SECRET  — Client Secret do SANDBOX
+#   GH_PAT                — fine-grained PAT, Secrets read/write, só este repo
+#
+# Uso:
+#   gh workflow run exchange-token.yml -f code=<CODIGO_DA_PAGINA_DE_CALLBACK>
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Código de autorização da página de callback"
+        required: true
+        type: string
+
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trocar código por tokens e salvar secrets
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_CODE: ${{ inputs.code }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          set -e
+          python3 mint_token.py --step exchange --code "$TIKTOK_CODE" > exchange.log 2>&1 || { echo "Falha na troca do código:"; tail -n 5 exchange.log; rm -f exchange.log; exit 1; }
+          python3 - <<'EOF'
+          import json, subprocess
+          with open('token.json') as f:
+              tok = json.load(f)
+          subprocess.run(['gh', 'secret', 'set', 'TIKTOK_REFRESH_TOKEN', '--body', tok['refresh_token']], check=True)
+          subprocess.run(['gh', 'secret', 'set', 'EXPECTED_OPEN_ID', '--body', tok['open_id']], check=True)
+          print('Secrets TIKTOK_REFRESH_TOKEN e EXPECTED_OPEN_ID configurados.')
+          print('Escopos concedidos:', tok.get('scope', '?'))
+          EOF
+          rm -f token.json exchange.log .tiktok_auth_state
+          echo "Troca concluída. Próximo passo: rodar o teste mode: test."
