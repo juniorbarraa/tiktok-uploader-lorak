@@ -1,1 +1,103 @@
-{"account":{"handle":"@lorakloop","name":"Lorak Loop Achados","open_id":null},"defaults":{"mode":"inbox","note":"O upload pela API NÃO define legenda — o Junior cola a suggested_caption no app do TikTok ao publicar o rascunho. O *negrito* e o ~riscado~ do formato Lorak não funcionam no TikTok: a legenda sugerida já vem sem eles."},"items":[{"affiliate_link":"https://meli.la/1ixvhCg","fail_reason":"","file_name":"01-creatina-reel.mp4","id":"tiktok-01-creatina","installments":"3x de R$ 22,97 sem juros","location":"Meireles, Fortaleza","post_id":null,"posted_at":null,"price_from":"R$ 99,90","price_to":"R$ 68,90","product":"Creatina Soldiers Nutrition 1kg","publish_id":null,"size_bytes":2958158,"status":"pending","suggested_caption":"✅ Creatina Soldiers Nutrition 1kg\n🔥 De R$ 99,90 por R$ 68,90\n💳 em até 3x de R$ 22,97 sem juros\n🔗 Link na bio 👆\n#creatina #academia #achadinhos #oferta","uploaded_at":null},{"affiliate_link":"https://meli.la/2aJ3wPi","fail_reason":"","file_name":"02-fone-reel.mp4","id":"tiktok-02-fone","installments":"6x de R$ 31,50 sem juros","location":"Varjota, Fortaleza","post_id":null,"posted_at":null,"price_from":"R$ 389","price_to":"R$ 189","product":"Fone Anker Soundcore P30i","publish_id":null,"size_bytes":2530228,"status":"pending","suggested_caption":"✅ Fone Anker Soundcore P30i\n🔥 De R$ 389 por R$ 189\n💳 em até 6x de R$ 31,50 sem juros\n🔗 Link na bio 👆\n#fone #anker #achadinhos #oferta","uploaded_at":null},{"affiliate_link":"https://meli.la/2EoSKnx","fail_reason":"","file_name":"03-liquidificador-reel.mp4","id":"tiktok-03-liquidificador","installments":"","location":"Aldeota, Fortaleza","post_id":null,"posted_at":null,"price_from":"R$ 172,90","price_to":"R$ 90,69","product":"Liquidificador Mondial Turbo Power 550W L-99 FB","publish_id":null,"size_bytes":2855858,"status":"pending","suggested_caption":"✅ Liquidificador Mondial Turbo Power 550W\n🔥 De R$ 172,90 por R$ 90,69\n🔗 Link na bio 👆\n#liquidificador #cozinha #achadinhos #oferta","uploaded_at":null},{"affiliate_link":"https://meli.la/2BoRGii","fail_reason":"","file_name":"04-tenis-reel.mp4","id":"tiktok-04-tenis","installments":"4x de R$ 35 sem juros","location":"Praia de Iracema, Fortaleza","post_id":null,"posted_at":null,"price_from":"R$ 229,99","price_to":"R$ 139,99","product":"Tênis Kappa Pulse","publish_id":null,"size_bytes":3029738,"status":"pending","suggested_caption":"✅ Tênis Kappa Pulse\n🔥 De R$ 229,99 por R$ 139,99\n💳 em até 4x de R$ 35 sem juros\n🔗 Link na bio 👆\n#tenis #kappa #achadinhos #oferta","uploaded_at":null},{"affiliate_link":"https://meli.la/1jv9tPn","fail_reason":"","file_name":"05-escova-reel.mp4","id":"tiktok-05-escova","installments":"","location":"Guararapes, Fortaleza","post_id":null,"posted_at":null,"price_from":"R$ 139","price_to":"R$ 91,76","product":"Escova Britânia BEC07R","publish_id":null,"size_bytes":3738433,"status":"pending","suggested_caption":"✅ Escova Britânia BEC07R\n🔥 De R$ 139 por R$ 91,76\n🔗 Link na bio 👆\n#escova #cabelo #achadinhos #oferta","uploaded_at":null}]}
+{
+  "account": {
+    "handle": "@lorakloop",
+    "name": "Lorak Loop Achados",
+    "open_id": null
+  },
+  "defaults": {
+    "mode": "inbox",
+    "note": "O upload pela API NÃO define legenda — o Junior cola a suggested_caption no app do TikTok ao publicar o rascunho. O *negrito* e o ~riscado~ do formato Lorak não funcionam no TikTok: a legenda sugerida já vem sem eles."
+  },
+  "items": [
+    {
+      "affiliate_link": "https://meli.la/1ixvhCg",
+      "fail_reason": "",
+      "file_name": "01-creatina-reel.mp4",
+      "id": "tiktok-01-creatina",
+      "installments": "3x de R$ 22,97 sem juros",
+      "location": "Meireles, Fortaleza",
+      "post_id": null,
+      "posted_at": null,
+      "price_from": "R$ 99,90",
+      "price_to": "R$ 68,90",
+      "product": "Creatina Soldiers Nutrition 1kg",
+      "publish_id": null,
+      "size_bytes": 2958158,
+      "status": "pending",
+      "suggested_caption": "✅ Creatina Soldiers Nutrition 1kg\n🔥 De R$ 99,90 por R$ 68,90\n💳 em até 3x de R$ 22,97 sem juros\n🔗 Link na bio 👆\n#creatina #academia #achadinhos #oferta",
+      "uploaded_at": null
+    },
+    {
+      "affiliate_link": "https://meli.la/2aJ3wPi",
+      "fail_reason": "",
+      "file_name": "02-fone-reel.mp4",
+      "id": "tiktok-02-fone",
+      "installments": "6x de R$ 31,50 sem juros",
+      "location": "Varjota, Fortaleza",
+      "post_id": null,
+      "posted_at": null,
+      "price_from": "R$ 389",
+      "price_to": "R$ 189",
+      "product": "Fone Anker Soundcore P30i",
+      "publish_id": null,
+      "size_bytes": 2530228,
+      "status": "pending",
+      "suggested_caption": "✅ Fone Anker Soundcore P30i\n🔥 De R$ 389 por R$ 189\n💳 em até 6x de R$ 31,50 sem juros\n🔗 Link na bio 👆\n#fone #anker #achadinhos #oferta",
+      "uploaded_at": null
+    },
+    {
+      "affiliate_link": "https://meli.la/2EoSKnx",
+      "fail_reason": "",
+      "file_name": "03-liquidificador-reel.mp4",
+      "id": "tiktok-03-liquidificador",
+      "installments": "",
+      "location": "Aldeota, Fortaleza",
+      "post_id": null,
+      "posted_at": null,
+      "price_from": "R$ 172,90",
+      "price_to": "R$ 90,69",
+      "product": "Liquidificador Mondial Turbo Power 550W L-99 FB",
+      "publish_id": null,
+      "size_bytes": 2855858,
+      "status": "pending",
+      "suggested_caption": "✅ Liquidificador Mondial Turbo Power 550W\n🔥 De R$ 172,90 por R$ 90,69\n🔗 Link na bio 👆\n#liquidificador #cozinha #achadinhos #oferta",
+      "uploaded_at": null
+    },
+    {
+      "affiliate_link": "https://meli.la/2BoRGii",
+      "fail_reason": "",
+      "file_name": "04-tenis-reel.mp4",
+      "id": "tiktok-04-tenis",
+      "installments": "4x de R$ 35 sem juros",
+      "location": "Praia de Iracema, Fortaleza",
+      "post_id": null,
+      "posted_at": null,
+      "price_from": "R$ 229,99",
+      "price_to": "R$ 139,99",
+      "product": "Tênis Kappa Pulse",
+      "publish_id": null,
+      "size_bytes": 3029738,
+      "status": "pending",
+      "suggested_caption": "✅ Tênis Kappa Pulse\n🔥 De R$ 229,99 por R$ 139,99\n💳 em até 4x de R$ 35 sem juros\n🔗 Link na bio 👆\n#tenis #kappa #achadinhos #oferta",
+      "uploaded_at": null
+    },
+    {
+      "affiliate_link": "https://meli.la/1jv9tPn",
+      "fail_reason": "",
+      "file_name": "05-escova-reel.mp4",
+      "id": "tiktok-05-escova",
+      "installments": "",
+      "location": "Guararapes, Fortaleza",
+      "post_id": null,
+      "posted_at": null,
+      "price_from": "R$ 139",
+      "price_to": "R$ 91,76",
+      "product": "Escova Britânia BEC07R",
+      "publish_id": null,
+      "size_bytes": 3738433,
+      "status": "pending",
+      "suggested_caption": "✅ Escova Britânia BEC07R\n🔥 De R$ 139 por R$ 91,76\n🔗 Link na bio 👆\n#escova #cabelo #achadinhos #oferta",
+      "uploaded_at": null
+    }
+  ]
+}
