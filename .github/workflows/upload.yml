@@ -47,7 +47,7 @@ jobs:
           if [ -f new_refresh_token.txt ]; then
             if [ -n "$GH_PAT" ]; then
               echo "Refresh token girou — atualizando o secret TIKTOK_REFRESH_TOKEN..."
-              GH_TOKEN="$GH_PAT" gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body-file new_refresh_token.txt
+              GH_TOKEN="$GH_PAT" gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body "$(cat new_refresh_token.txt)"
               rm -f new_refresh_token.txt
               echo "Secret atualizado."
             else
